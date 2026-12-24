@@ -1,0 +1,23 @@
+# AutoClicker Linux port: build notes
+
+## Environment (2026-12-13)
+- CachyOS, kernel 6.18.67-1-cachyos-lts, KDE Plasma 6.8.4 on Wayland (kwin_wayland + Xwayland)
+- Portals: RemoteDesktop v2, GlobalShortcuts v2, host.portal.Registry present
+- qt6-base 6.12.1, cmake 4.5.1, ninja 1.13.2, gcc 16.2.1, libxtst 1.2.6, libx11 1.8.14, fuse2 2.9.9
+- CPU ISA: x86-64-v4 supported (binary built with -march=x86-64 for portability)
+
+## Tools (downloaded into tools/)
+```
+cfc1055b2b9dbc08412b579f20990b7b41a17b61beaa5847dc9477c96c9e9617  linuxdeploy-plugin-qt-x86_64.AppImage
+36afdc02a991409fc418c110ecc23b1d0e89b792b437551d64a165c585efb0a1  linuxdeploy-x86_64.AppImage
+```
+
+## Build
+- Native: `cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build`: OK, zero warnings (-Wall -Wextra)
+- AppImage: `./packaging/build-appimage.sh`: NOT run by Claude (blocked by the session's permission check); run it yourself
+
+## Tests
+- [x] Corrupt settings.ini -> defaults/clamped values, no crash (Delay=99999 -> 3600, Hotkey=42 -> F6, garbage lines ignored)
+- [x] German locale (LC_ALL=de_DE.UTF-8) writes "Interval=0.5", round-trips RestoreToken
+- [x] Startup diagnostics line in the log (X11 headless run)
+- [ ] Portal consent dialog / restore token / hotkey / click counts with tools/clicktest: need the user at the desktop

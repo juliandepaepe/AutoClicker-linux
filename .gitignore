@@ -1,0 +1,8 @@
+# Build output (recreated by packaging/build-appimage.sh)
+/build/
+/AppDir/
+/AutoClicker-x86_64.AppImage
+/build-appimage.log
+
+# Downloaded build tools (checksums in tools/sha256.txt)
+/tools/*.AppImage

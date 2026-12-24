@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AutoClicker
+Comment=Simple mouse auto clicker
+Exec=autoclicker
+Icon=autoclicker
+Categories=Utility;
+Terminal=false
