@@ -6,3 +6,6 @@
 
 # Downloaded build tools (checksums in tools/sha256.txt)
 /tools/*.AppImage
+
+# Files for a GitHub release
+/dist/
