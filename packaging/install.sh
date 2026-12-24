@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Installs the AutoClicker AppImage for the current user only. No sudo, nothing outside your home folder.
-#   bash install.sh               install (keep AutoClicker-x86_64.AppImage next to this script)
+# Installs AutoClicker (the AppImage or the unpacked .tar.gz) for the current user only. No sudo, nothing outside your home folder.
+#   bash install.sh               install (keep the AppImage, or the "app" folder of the .tar.gz, next to this script)
 #   bash install.sh --uninstall   remove it again (your settings are kept)
 set -euo pipefail
 MIN_GLIBC=2.35      # newest glibc symbol used by the bundled libraries
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 app=$HOME/.local/bin/AutoClicker-x86_64.AppImage
+appdir=$HOME/.local/lib/AutoClicker      # used by the .tar.gz
 desktop=$data/applications/io.autoclicker.AutoClicker.desktop
 icon=$data/icons/hicolor/scalable/apps/autoclicker.svg
 
@@ -16,27 +17,35 @@ refresh() { if command -v update-desktop-database >/dev/null; then update-deskto
 case "${1:-}" in
   "") ;;
   --uninstall)
-    rm -f "$app" "$desktop" "$icon"; refresh
+    rm -f "$app" "$desktop" "$icon"; rm -rf "$appdir"; refresh
     echo "AutoClicker is removed. Settings are kept in ${XDG_CONFIG_HOME:-$HOME/.config}/AutoClicker."
     exit 0 ;;
   *) echo "Usage: $0 [--uninstall]" >&2; exit 2 ;;
 esac
 
 [ "$(uname -m)" = x86_64 ] || die "this build is only for 64-bit Intel/AMD (x86_64) PCs."
-glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}') || true
-[ -n "$glibc" ] || die "this system does not use glibc, which the AppImage needs."
+glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null) || true; glibc=${glibc##* }
+[ -n "$glibc" ] || die "this system does not use glibc, which this build needs."
 [ "$(printf '%s\n' "$MIN_GLIBC" "$glibc" | sort -V | head -n1)" = "$MIN_GLIBC" ] ||
   die "your system has glibc $glibc, but this build needs $MIN_GLIBC or newer. What to do: https://github.com/juliandepaepe/AutoClicker-linux#build-from-source"
 
 here=$(cd "$(dirname "$0")" && pwd)
 src=$here/AutoClicker-x86_64.AppImage
-[ -f "$src" ] || die "AutoClicker-x86_64.AppImage is missing: download it to the same folder as this script."
+tree=$here/app
+[ -x "$tree/usr/bin/autoclicker" ] || [ -f "$src" ] ||
+  die "AutoClicker-x86_64.AppImage is missing: download it to the same folder as this script."
 
 mkdir -p "$(dirname "$app")" "$(dirname "$desktop")" "$(dirname "$icon")"
-install -m 755 "$src" "$app"
-
-run="\"$app\""
-if ! command -v fusermount3 >/dev/null && ! command -v fusermount >/dev/null; then
+rm -f "$app"; rm -rf "$appdir"             # only one of the two stays installed
+if [ -x "$tree/usr/bin/autoclicker" ]; then
+  mkdir -p "$(dirname "$appdir")"
+  cp -a "$tree" "$appdir"
+  run="\"$appdir/usr/bin/autoclicker\""    # plain files: no FUSE needed
+else
+  install -m 755 "$src" "$app"
+  run="\"$app\""
+fi
+if [ -f "$app" ] && ! command -v fusermount3 >/dev/null && ! command -v fusermount >/dev/null; then
   run="env APPIMAGE_EXTRACT_AND_RUN=1 $run"     # no FUSE: unpack on each start (slower)
 fi
 # The file name must stay io.autoclicker.AutoClicker.desktop: the Wayland hotkey portal needs it.

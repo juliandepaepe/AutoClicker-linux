@@ -16,6 +16,13 @@ export PATH="/src/tools:$PATH"
 /src/tools/linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt \
   -d /src/packaging/io.autoclicker.AutoClicker.desktop -i /src/packaging/autoclicker.svg --output appimage
 install -m 755 AutoClicker-x86_64.AppImage /out/
+# The same files as a plain folder, for systems without FUSE or for people who prefer a .tar.gz.
+t=AutoClicker-linux-x86_64; mkdir "$t"
+cp -a AppDir "$t/app"
+ln -s app/usr/bin/autoclicker "$t/AutoClicker"
+install -m 755 /src/packaging/install.sh "$t/"
+install -m 644 /src/LICENSE "$t/"
+tar -czf "/out/$t.tar.gz" --owner=0 --group=0 --numeric-owner --mode='u=rwX,go=rX' --sort=name "$t"
 echo "--- bundled plugins"; find AppDir/usr/plugins -type f -printf '%P\n' | sort
 echo "--- newest glibc symbol needed"
 find AppDir -type f \( -name '*.so*' -o -path '*/usr/bin/*' \) -print0 | { xargs -0 objdump -T 2>/dev/null || true; } | grep -o 'GLIBC_2\.[0-9]*' | sort -uV | tail -n1
