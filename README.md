@@ -29,11 +29,13 @@ The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and
 
 Download the files from the [latest release](https://github.com/juliandepaepe/AutoClicker-linux/releases/latest) into the same folder and open a terminal there.
 
+The commands below work in **any terminal and shell**: bash, zsh, fish (the CachyOS default) and others. Type them exactly as shown. The word `bash` in front of a script only means that bash runs it, so you don't have to switch shells or use `chmod`. Bash is already installed on nearly every distribution.
+
 ### Any Linux x86_64 that meets the requirements
 
 Needs `AutoClicker-x86_64.AppImage` and `install.sh`. No sudo:
 
-```bash
+```sh
 bash install.sh
 ```
 
@@ -43,7 +45,7 @@ This adds AutoClicker to your application menu. To remove it: `bash install.sh -
 
 Needs `PKGBUILD` and `install-arch.sh`. It builds a pacman package from the source and asks for your password to install it:
 
-```bash
+```sh
 sudo pacman -S --needed base-devel git
 bash install-arch.sh
 ```
@@ -52,16 +54,18 @@ To remove it: `sudo pacman -R autoclicker-linux`
 
 ### Run the AppImage without installing
 
-```bash
+```sh
 chmod +x AutoClicker-x86_64.AppImage
 ./AutoClicker-x86_64.AppImage
 ```
+
+Without a terminal: right-click the file, open **Properties**, allow it to run as a program (the wording differs per desktop), then double-click it.
 
 ### Check the download (optional)
 
 Download `AutoClicker-x86_64.AppImage.sha256` to the same folder, then:
 
-```bash
+```sh
 sha256sum -c AutoClicker-x86_64.AppImage.sha256
 ```
 
@@ -83,13 +87,13 @@ Also the way to go if your glibc is older than 2.35 and your distribution has Qt
 
 Install the build packages. Debian/Ubuntu (package names not tested there):
 
-```bash
+```sh
 sudo apt install build-essential cmake ninja-build git qt6-base-dev libx11-dev libxtst-dev
 ```
 
 Then:
 
-```bash
+```sh
 git clone https://github.com/juliandepaepe/AutoClicker-linux.git
 cd AutoClicker-linux
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
