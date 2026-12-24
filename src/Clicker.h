@@ -26,7 +26,8 @@ public:
     void join();
 signals:
     void status(const QString& text);
-    void finished(const QString& finalStatus);
+    void clickingStarted(qint64 startNs);  // steady_clock time; the start delay is over
+    void finished(const QString& finalStatus, qint64 activeMs);
 private:
     void run(RunParams p, InputBackend* backend);
     bool waitStop(int ms);  // true if a stop was requested

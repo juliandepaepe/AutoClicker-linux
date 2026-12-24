@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QVBoxLayout>
+#include <chrono>
 #include <cmath>
 
 MainWindow::MainWindow(Settings& settings, InputBackend* input, HotkeyBackend* hotkey, QWidget* parent)
@@ -54,11 +55,15 @@ MainWindow::MainWindow(Settings& settings, InputBackend* input, HotkeyBackend* h
     toggleBtn_->setMinimumHeight(32);
     status_ = new QLabel(QStringLiteral("Stopped"), this);
     status_->setAlignment(Qt::AlignCenter);
+    activeTime_ = new QLabel(this);
+    activeTime_->setAlignment(Qt::AlignCenter);
+    showActiveTime(0);
 
     auto* lay = new QVBoxLayout(this);
     lay->addLayout(form);
     lay->addWidget(toggleBtn_);
     lay->addWidget(status_);
+    lay->addWidget(activeTime_);
     lay->setSizeConstraint(QLayout::SetFixedSize);
 
     connect(interval_, &QDoubleSpinBox::valueChanged, this, &MainWindow::saveSettings);
@@ -73,11 +78,24 @@ MainWindow::MainWindow(Settings& settings, InputBackend* input, HotkeyBackend* h
     connect(toggleBtn_, &QPushButton::clicked, this, &MainWindow::toggle);
 
     connect(&clicker_, &Clicker::status, this, &MainWindow::setStatus);  // queued from the worker thread
-    connect(&clicker_, &Clicker::finished, this, [this](const QString& s) {
+    connect(&clicker_, &Clicker::finished, this, [this](const QString& s, qint64 activeMs) {
         clicker_.join();
+        activeTimer_.stop();
+        showActiveTime(activeMs);  // exact time measured by the worker
         running_ = false;
         setRunningUi(false);
         setStatus(s);
+    });
+
+    // The worker reports when clicking really starts, so the start delay is not counted.
+    connect(&clicker_, &Clicker::clickingStarted, this, [this](qint64 startNs) {
+        activeStartNs_ = startNs;
+        activeTimer_.start(100);
+    });
+    connect(&activeTimer_, &QTimer::timeout, this, [this] {
+        using namespace std::chrono;
+        const auto now = duration_cast<nanoseconds>(steady_clock::now().time_since_epoch()).count();
+        showActiveTime((now - activeStartNs_) / 1000000);
     });
 
     if (hotkey_) {
@@ -97,6 +115,12 @@ MainWindow::MainWindow(Settings& settings, InputBackend* input, HotkeyBackend* h
 }
 
 void MainWindow::setStatus(const QString& s) { status_->setText(s); }
+
+void MainWindow::showActiveTime(qint64 ms)
+{
+    const qint64 sec = ms / 1000;
+    activeTime_->setText(QStringLiteral("Active: %1 min %2 sec (%3 seconds)").arg(sec / 60).arg(sec % 60).arg(sec));
+}
 
 void MainWindow::rebindHotkey()
 {
@@ -154,6 +178,7 @@ void MainWindow::startRun()
     p.button = button_->currentIndex();
     running_ = true;
     setRunningUi(true);
+    showActiveTime(0);
     clicker_.start(p, input_);
 }
 

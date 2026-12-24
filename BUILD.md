@@ -23,3 +23,4 @@ cfc1055b2b9dbc08412b579f20990b7b41a17b61beaa5847dc9477c96c9e9617  linuxdeploy-pl
 - [ ] Portal consent dialog / restore token / hotkey / click counts with tools/clicktest: need the user at the desktop
 - [x] 2026-12-24 AppImage in containers (Ubuntu 22.04/24.04, Debian 12, Fedora 45, Arch), X11 (Xvfb): window, F6 hotkey, 20 clicks in 2 s; another window received 20 presses + 20 releases (checked on Ubuntu and Debian)
 - [x] 2026-12-24 same containers, Wayland (headless Weston, no portal): native Wayland window, no crash, falls back to "use the button"
+- [x] 2026-12-24 v1.0.1 AppImage in an Ubuntu 22.04 container, X11 (Xvfb): active time matches the log (62.6 s -> 1 min 2 sec, 5 s limit -> 0 min 5 sec, stop during the start delay -> 0 min 0 sec)

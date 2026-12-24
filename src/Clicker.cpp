@@ -70,7 +70,9 @@ void Clicker::run(RunParams p, InputBackend* backend)
     const auto t0 = steady_clock::now();
     auto elapsedMs = [&] { return duration_cast<milliseconds>(steady_clock::now() - t0).count(); };
 
+    qint64 activeMs = 0;
     if (!stop_) {
+        emit clickingStarted(duration_cast<nanoseconds>(t0.time_since_epoch()).count());
         emit status(QStringLiteral("Clicking..."));
         for (;;) {
             if (p.durationMs > 0 && elapsedMs() >= p.durationMs) { reason = QStringLiteral("duration limit"); break; }
@@ -89,10 +91,11 @@ void Clicker::run(RunParams p, InputBackend* backend)
             if (clicks % 500 == 0) Log::info(QStringLiteral("%1 clicks sent, foreground: n/a").arg(clicks));
             if (waitStop(waitMs)) break;
         }
+        activeMs = elapsedMs();
     }
 
     Log::info(QStringLiteral("Run ended: %1 clicks in %2 s, stopped by %3")
-                  .arg(clicks).arg(elapsedMs() / 1000.0, 0, 'f', 1).arg(reason));
+                  .arg(clicks).arg(activeMs / 1000.0, 0, 'f', 1).arg(reason));
     running_ = false;
-    emit finished(error.isEmpty() ? QStringLiteral("Stopped (%1 clicks)").arg(clicks) : error);
+    emit finished(error.isEmpty() ? QStringLiteral("Stopped (%1 clicks)").arg(clicks) : error, activeMs);
 }

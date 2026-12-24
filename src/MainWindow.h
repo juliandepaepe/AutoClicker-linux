@@ -1,5 +1,6 @@
 #pragma once
 #include "Clicker.h"
+#include <QTimer>
 #include <QWidget>
 
 class QComboBox;
@@ -24,6 +25,7 @@ private:
     void saveSettings();
     void rebindHotkey();
     void setStatus(const QString& s);
+    void showActiveTime(qint64 ms);
 
     Settings& settings_;
     InputBackend* input_;
@@ -41,4 +43,7 @@ private:
     QComboBox* hotkeyCombo_;
     QPushButton* toggleBtn_;
     QLabel* status_;
+    QLabel* activeTime_;
+    QTimer activeTimer_;
+    qint64 activeStartNs_ = 0;
 };
