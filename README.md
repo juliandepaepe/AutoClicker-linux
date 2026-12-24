@@ -1,2 +1,3 @@
-# -AutoClicker-linux
- AutoClicker-linux x86_64
+AutoClicker-linux
+
+AutoClicker-linux x86_64
