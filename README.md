@@ -1,6 +1,48 @@
-# AutoClicker for Linux (x86_64)
+<p align="center">
+  <img src="img/banner.svg" alt="AutoClicker" />
+</p>
 
-A simple mouse auto clicker for Linux, on Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
+<p align="center">
+  <a href="https://github.com/juliandepaepe/AutoClicker-linux/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/juliandepaepe/AutoClicker-linux/total?label=GitHub%20Downloads" /></a>
+  <a href="https://github.com/juliandepaepe/AutoClicker-linux/issues"><img alt="GitHub Issues" src="https://img.shields.io/github/issues/juliandepaepe/AutoClicker-linux" /></a>
+</p>
+
+## What is AutoClicker-Linux?
+
+AutoClicker-Linux is a custom auto clicker made for Linux x86_64. It clicks the mouse for you at the speed you set, on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
+
+## Main features
+
+**Clicking**
+
+- Set the time between clicks, from 0.01 seconds to 1 hour
+- Choose the mouse button: left, right or middle
+- Set how long each click is held down, from 0 to 1000 ms
+- Set a start delay of up to 1 hour, with a countdown, so you have time to switch windows
+- Click until you stop it, or stop automatically after a set time (up to 24 hours)
+
+**Control**
+
+- Start and stop with a global hotkey, F1 to F12, while another window is in use
+- Start and stop with the button in the window
+- Live click counter
+- Live active time in minutes and seconds and as total seconds, not counting the start delay
+- Always releases the mouse button when you stop, even in the middle of a click
+
+**Made for Linux**
+
+- Works on Wayland and X11, and detects which one you use
+- On Wayland it clicks only with your permission, and remembers it if your desktop supports that
+- Runs without root and without access to your input devices
+- One AppImage with Qt included, for any x86_64 processor
+- Simple install script without sudo, and a package build for Arch-based systems
+
+**Easy to use**
+
+- One small window that stays on top (on Wayland, your desktop decides)
+- Saves your settings automatically
+- Keeps a small log file, which helps when something goes wrong
+- Free and open source (GPL-3.0)
 
 ## Requirements
 
