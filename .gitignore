@@ -3,6 +3,8 @@
 /AppDir/
 /AutoClicker-x86_64.AppImage
 /build-appimage.log
+/AutoClicker-linux-x86_64.tar.gz
+/windows/AutoClicker.exe
 
 # Downloaded build tools (checksums in tools/sha256.txt)
 /tools/*.AppImage
