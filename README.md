@@ -23,7 +23,7 @@ On Wayland, apps may only click with your permission, so your desktop asks for i
 
 ### Tested on
 
-The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and Arch Linux, in containers, under both X11 and Wayland. Clicking and the hotkey were tested there on X11 only. On a real PC the app is developed on CachyOS with KDE Plasma 6 on Wayland.
+The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and Arch Linux, in containers, under both X11 and Wayland. Clicking and the hotkey were tested in those containers on X11, and on a real PC running CachyOS with KDE Plasma 6 on Wayland.
 
 ## Install
 
