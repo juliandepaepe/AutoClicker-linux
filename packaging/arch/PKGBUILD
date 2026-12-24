@@ -1,6 +1,6 @@
 # Builds AutoClicker from the tagged source on Arch-based systems (Arch, CachyOS, EndeavourOS, Manjaro).
 pkgname=autoclicker-linux
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Simple mouse auto clicker for Wayland (desktop portals) and X11"
 arch=('x86_64')
