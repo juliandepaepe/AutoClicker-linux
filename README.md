@@ -4,19 +4,26 @@ A simple mouse auto clicker for Linux, on Wayland (through the desktop portals) 
 
 ## Requirements
 
-| | AppImage / `install.sh` | Arch package / build from source |
+- **A 64-bit Intel/AMD PC** (x86_64)
+- **glibc 2.35 or newer** for the AppImage, for example Ubuntu 22.04, Linux Mint 21, Debian 12 or anything newer, and current Fedora, Arch and CachyOS. Check yours with `ldd --version | head -n1`.
+- **Wayland or X11.** The app detects which one you use. You don't need Wayland.
+
+Docker is not needed to run the app.
+
+### Does it work on my desktop?
+
+| Desktop | Clicking | Hotkey |
 |---|---|---|
-| **glibc** | **2.44 or newer** | your system's own version |
-| **Processor** | 64-bit Intel/AMD **with AVX2** (x86-64-v3) | any 64-bit Intel/AMD |
+| Any desktop on **X11** | Yes | Yes |
+| **KDE Plasma 6** on Wayland (including CachyOS) | Yes | Yes. If F6 does nothing, set it in System Settings > Shortcuts > AutoClicker |
+| **GNOME** on Wayland | Should work (not tested) | Needs GNOME 48 or newer (not tested). Otherwise use the button |
+| **Sway, Hyprland** and other wlroots-style desktops | No: they don't offer the RemoteDesktop portal | Not useful without clicking |
 
-Check your PC:
+On Wayland, apps may only click with your permission, so your desktop asks for it the first time you press Start. If your desktop can't do that, log in to an X11 session instead.
 
-```bash
-ldd --version | head -n1
-grep -qw avx2 /proc/cpuinfo && echo "AVX2: yes" || echo "AVX2: no"
-```
+### Tested on
 
-On Wayland your desktop must support the RemoteDesktop and GlobalShortcuts portals. It was developed on KDE Plasma 6. The first time you press Start, your desktop asks for permission to control the mouse.
+The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and Arch Linux, in containers, under both X11 and Wayland. Clicking and the hotkey were tested there on X11 only. On a real PC the app is developed on CachyOS with KDE Plasma 6 on Wayland.
 
 ## Install
 
@@ -56,34 +63,19 @@ chmod +x AutoClicker-x86_64.AppImage
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-## My glibc is older than 2.44
+## Problems?
 
-glibc is the core library of your whole system. Get a newer one **by updating your distribution**. Don't install it by hand from [the source code](https://www.gnu.org/software/libc/) or from another distribution's packages: that can leave your system unable to start. Back up your files before upgrading to a new release.
+Please report them at [github.com/juliandepaepe/AutoClicker-linux/issues](https://github.com/juliandepaepe/AutoClicker-linux/issues). Include:
 
-**Arch and CachyOS**
+- your distribution and desktop, and whether you use Wayland or X11 (`echo $XDG_SESSION_TYPE $XDG_CURRENT_DESKTOP`)
+- what you did and what happened
+- the last lines of the log: `tail -n 30 ~/.local/state/AutoClicker/AutoClicker.log`
 
-```bash
-sudo pacman -Syu
-```
-
-**Fedora**: version 45 has glibc 2.44 ([upgrade guide](https://docs.fedoraproject.org/en-US/quick-docs/upgrading-fedora-offline/))
-
-```bash
-sudo dnf upgrade --refresh
-sudo dnf system-upgrade download --releasever=45
-sudo dnf system-upgrade reboot
-```
-
-**Ubuntu**: version 26.10 has glibc 2.44 ([upgrade guide](https://documentation.ubuntu.com/server/how-to/software/upgrade-your-release/)). To move from an LTS release to 26.10, first set `Prompt=normal` in `/etc/update-manager/release-upgrades`.
-
-```bash
-sudo apt update && sudo apt full-upgrade
-sudo do-release-upgrade
-```
-
-**Debian, Linux Mint, older Ubuntu, or no AVX2**: build from source instead.
+If the app doesn't open at all, start it from a terminal and include the message you see there.
 
 ## Build from source
+
+Also the way to go if your glibc is older than 2.35 and your distribution has Qt 6. Don't replace glibc by hand: that can stop your system from starting.
 
 Install the build packages. Debian/Ubuntu (package names not tested there):
 
@@ -100,6 +92,8 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/autoclicker
 ```
+
+To build the AppImage yourself, run `bash packaging/build-appimage.sh` (needs Docker or Podman, for building only; see [BUILD.md](BUILD.md) for the two tools it uses).
 
 This repository uses SHA-256, so cloning it needs Git 2.29 or newer.
 

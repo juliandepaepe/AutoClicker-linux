@@ -1,21 +1,17 @@
 #!/usr/bin/env bash
-# Builds AutoClicker-x86_64.AppImage. Needs tools/linuxdeploy-x86_64.AppImage and
-# tools/linuxdeploy-plugin-qt-x86_64.AppImage (see BUILD.md for their sha256).
+# Builds AutoClicker-x86_64.AppImage inside an Ubuntu 22.04 container, so it runs on most distributions
+# (glibc 2.35 or newer, any x86_64 processor, Wayland and X11).
+# Docker or Podman is needed for BUILDING only, not for running the app.
+# Also needs tools/linuxdeploy-x86_64.AppImage and tools/linuxdeploy-plugin-qt-x86_64.AppImage (see BUILD.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-rm -rf build AppDir
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-DESTDIR=AppDir cmake --install build
-# Filtered copy of the Qt plugin dir without KDE's kimg_* image plugins (see tools/qmake-filtered.sh).
-QTPLUG="$PWD/build/qtplugins"
-rm -rf "$QTPLUG"
-cp -a --reflink=auto "$(/usr/bin/qmake6 -query QT_INSTALL_PLUGINS)" "$QTPLUG"
-rm -f "$QTPLUG"/imageformats/kimg_*.so
-export QT_PLUGIN_DIR_FILTERED="$QTPLUG"
-# NO_STRIP: linuxdeploy bundles an old binutils strip that cannot parse .relr.dyn (used by CachyOS libs).
-export NO_STRIP=1 APPIMAGE_EXTRACT_AND_RUN=1 QMAKE="$PWD/tools/qmake-filtered.sh" EXTRA_QT_MODULES="dbus"
-export PATH="$PWD/tools:$PATH"
-./tools/linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt \
-  -d packaging/io.autoclicker.AutoClicker.desktop -i packaging/autoclicker.svg --output appimage
-ls -l ./*.AppImage
+extra=()
+if command -v docker >/dev/null; then engine=docker
+elif command -v podman >/dev/null; then engine=podman; extra=(--userns=keep-id)
+else echo "Install Docker or Podman first (only needed to build the AppImage)." >&2; exit 1; fi
+out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
+"$engine" build -t autoclicker-build packaging/portable
+"$engine" run --rm "${extra[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp --security-opt label=disable \
+  -v "$PWD:/src:ro" -v "$out:/out" autoclicker-build bash /src/packaging/portable/build-in-container.sh
+install -m 755 "$out/AutoClicker-x86_64.AppImage" .
+ls -l AutoClicker-x86_64.AppImage

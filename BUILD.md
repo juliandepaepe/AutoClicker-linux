@@ -14,10 +14,12 @@ cfc1055b2b9dbc08412b579f20990b7b41a17b61beaa5847dc9477c96c9e9617  linuxdeploy-pl
 
 ## Build
 - Native: `cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build`: OK, zero warnings (-Wall -Wextra)
-- AppImage: `./packaging/build-appimage.sh`: NOT run by Claude (blocked by the session's permission check); run it yourself
+- AppImage: `bash packaging/build-appimage.sh` builds in an Ubuntu 22.04 container (Docker/Podman, build only). Result: glibc 2.35, x86-64 baseline, Wayland + X11 plugins, bundled libOpenGL.so.0
 
 ## Tests
 - [x] Corrupt settings.ini -> defaults/clamped values, no crash (Delay=99999 -> 3600, Hotkey=42 -> F6, garbage lines ignored)
 - [x] German locale (LC_ALL=de_DE.UTF-8) writes "Interval=0.5", round-trips RestoreToken
 - [x] Startup diagnostics line in the log (X11 headless run)
 - [ ] Portal consent dialog / restore token / hotkey / click counts with tools/clicktest: need the user at the desktop
+- [x] 2026-12-24 AppImage in containers (Ubuntu 22.04/24.04, Debian 12, Fedora 45, Arch), X11 (Xvfb): window, F6 hotkey, 20 clicks in 2 s; another window received 20 presses + 20 releases (checked on Ubuntu and Debian)
+- [x] 2026-12-24 same containers, Wayland (headless Weston, no portal): native Wayland window, no crash, falls back to "use the button"
