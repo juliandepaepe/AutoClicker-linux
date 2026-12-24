@@ -57,11 +57,15 @@ chmod +x AutoClicker-x86_64.AppImage
 ./AutoClicker-x86_64.AppImage
 ```
 
-### Check the downloads (optional)
+### Check the download (optional)
+
+Download `AutoClicker-x86_64.AppImage.sha256` to the same folder, then:
 
 ```bash
-sha256sum -c SHA256SUMS --ignore-missing
+sha256sum -c AutoClicker-x86_64.AppImage.sha256
 ```
+
+It should say `AutoClicker-x86_64.AppImage: OK`.
 
 ## Problems?
 
