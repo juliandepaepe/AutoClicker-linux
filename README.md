@@ -9,7 +9,7 @@
 
 ## What is AutoClicker?
 
-AutoClicker is a custom auto clicker for Linux (x86_64) and Windows. It clicks the mouse for you at the speed you set. On Linux it works on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
+AutoClicker is a custom auto clicker for Linux and Windows. It clicks the mouse for you at the speed you set. On Linux it works on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
 
 <p align="center">
   <img src="img/screenshot.png" alt="AutoClicker on KDE Plasma, with the settings, the Start button and the active time" />
