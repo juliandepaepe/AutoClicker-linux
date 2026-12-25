@@ -112,7 +112,7 @@ If clicks don't reach a program that runs as administrator, start AutoClicker as
 
 Choose the AppImage (one file) or the `.tar.gz` (a normal folder, which doesn't need FUSE). Both contain the same program.
 
-**AppImage:** needs `AutoClicker-x86_64.AppImage` and `install.sh`. No sudo:
+**AppImage:** needs `AutoClicker-linux-x86_64.AppImage` and `install.sh`. No sudo:
 
 ```sh
 bash install.sh
@@ -144,21 +144,21 @@ To remove it: `sudo pacman -R autoclicker`
 ### Run the AppImage without installing
 
 ```sh
-chmod +x AutoClicker-x86_64.AppImage
-./AutoClicker-x86_64.AppImage
+chmod +x AutoClicker-linux-x86_64.AppImage
+./AutoClicker-linux-x86_64.AppImage
 ```
 
 Without a terminal: right-click the file, open **Properties**, allow it to run as a program (the wording differs per desktop), then double-click it.
 
 ### Check the download (optional)
 
-Download `AutoClicker-x86_64.AppImage.sha256` to the same folder, then:
+Download `AutoClicker-linux-x86_64.AppImage.sha256` to the same folder, then:
 
 ```sh
-sha256sum -c AutoClicker-x86_64.AppImage.sha256
+sha256sum -c AutoClicker-linux-x86_64.AppImage.sha256
 ```
 
-It should say `AutoClicker-x86_64.AppImage: OK`.
+It should say `AutoClicker-linux-x86_64.AppImage: OK`.
 
 ## Problems?
 

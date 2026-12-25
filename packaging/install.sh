@@ -30,10 +30,10 @@ glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null) || true; glibc=${glibc##* }
   die "your system has glibc $glibc, but this build needs $MIN_GLIBC or newer. What to do: https://github.com/juliandepaepe/AutoClicker#build-from-source"
 
 here=$(cd "$(dirname "$0")" && pwd)
-src=$here/AutoClicker-x86_64.AppImage
+src=$here/AutoClicker-linux-x86_64.AppImage
 tree=$here/app
 [ -x "$tree/usr/bin/autoclicker" ] || [ -f "$src" ] ||
-  die "AutoClicker-x86_64.AppImage is missing: download it to the same folder as this script."
+  die "AutoClicker-linux-x86_64.AppImage is missing: download it to the same folder as this script."
 
 mkdir -p "$(dirname "$app")" "$(dirname "$desktop")" "$(dirname "$icon")"
 rm -f "$app"; rm -rf "$appdir"             # only one of the two stays installed

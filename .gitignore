@@ -1,7 +1,7 @@
 # Build output (recreated by packaging/build-appimage.sh)
 /build/
 /AppDir/
-/AutoClicker-x86_64.AppImage
+/AutoClicker-linux-x86_64.AppImage
 /build-appimage.log
 /AutoClicker-linux-x86_64.tar.gz
 /windows/AutoClicker.exe

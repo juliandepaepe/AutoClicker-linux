@@ -15,7 +15,7 @@ export QMAKE=/usr/bin/qmake6 APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1
 export PATH="/src/tools:$PATH"
 /src/tools/linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt \
   -d /src/packaging/io.autoclicker.AutoClicker.desktop -i /src/packaging/autoclicker.svg --output appimage
-install -m 755 AutoClicker-x86_64.AppImage /out/
+install -m 755 AutoClicker-x86_64.AppImage /out/AutoClicker-linux-x86_64.AppImage
 # The same files as a plain folder, for systems without FUSE or for people who prefer a .tar.gz.
 t=AutoClicker-linux-x86_64; mkdir "$t"
 cp -a AppDir "$t/app"
