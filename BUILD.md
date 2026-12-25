@@ -1,4 +1,4 @@
-# AutoClicker Linux port: build notes
+# AutoClicker: build notes
 
 ## Environment (2026-12-13)
 - CachyOS, kernel 6.18.67-1-cachyos-lts, KDE Plasma 6.8.4 on Wayland (kwin_wayland + Xwayland)
@@ -26,5 +26,5 @@ cfc1055b2b9dbc08412b579f20990b7b41a17b61beaa5847dc9477c96c9e9617  linuxdeploy-pl
 - [x] 2026-12-24 same containers, Wayland (headless Weston, no portal): native Wayland window, no crash, falls back to "use the button"
 - [x] 2026-12-24 v1.0.1 AppImage in an Ubuntu 22.04 container, X11 (Xvfb): active time matches the log (62.6 s -> 1 min 2 sec, 5 s limit -> 0 min 5 sec, stop during the start delay -> 0 min 0 sec)
 - [x] 2026-12-24 v1.1.0 AutoClicker.exe in Wine (Arch container, wine-mono), 64-bit and 32-bit: F6 hotkey, a second window received exactly the logged clicks (25 in 5 s, 311 in 62.3 s), hold 30 ms, active time matches the log, closing during a 900 ms hold releases the button
-- [ ] AutoClicker.exe and build.bat on real Windows: not tested yet
+- [x] 2026-12-25 v1.1.0 on real Windows: fully tested by the user, works
 - [x] 2026-12-24 v1.1.0 .tar.gz in containers (Ubuntu 24.04, Debian 12, Fedora 45, Arch, openSUSE Tumbleweed), X11 (Xvfb): run unpacked, install, run installed, uninstall; F6 hotkey, 30 clicks in 3 s

@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/juliandepaepe/AutoClicker-linux/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/juliandepaepe/AutoClicker-linux/total?label=GitHub%20Downloads" /></a>
-  <a href="https://github.com/juliandepaepe/AutoClicker-linux/issues"><img alt="GitHub Issues" src="https://img.shields.io/github/issues/juliandepaepe/AutoClicker-linux" /></a>
+  <a href="https://github.com/juliandepaepe/AutoClicker/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/juliandepaepe/AutoClicker/total?label=GitHub%20Downloads" /></a>
+  <a href="https://github.com/juliandepaepe/AutoClicker/issues"><img alt="GitHub Issues" src="https://img.shields.io/github/issues/juliandepaepe/AutoClicker" /></a>
 </p>
 
-## What is AutoClicker-Linux?
+## What is AutoClicker?
 
-AutoClicker-Linux is a custom auto clicker made for Linux x86_64. It clicks the mouse for you at the speed you set, on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
+AutoClicker is a custom auto clicker for Linux (x86_64) and Windows. It clicks the mouse for you at the speed you set. On Linux it works on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
 
 <p align="center">
   <img src="img/screenshot.png" alt="AutoClicker on KDE Plasma, with the settings, the Start button and the active time" />
@@ -33,7 +33,7 @@ AutoClicker-Linux is a custom auto clicker made for Linux x86_64. It clicks the 
 - Live active time in minutes and seconds and as total seconds, not counting the start delay
 - Always releases the mouse button when you stop, even in the middle of a click
 
-**Made for Linux**
+**Linux version**
 
 - Works on Wayland and X11, and detects which one you use
 - On Wayland it clicks only with your permission, and remembers it if your desktop supports that
@@ -89,13 +89,13 @@ On Wayland, apps may only click with your permission, so your desktop asks for i
 
 ### Tested on
 
-**Windows: not tested on a real Windows PC yet.** So far the `.exe` was only tested in Wine on Linux, as a 64-bit and as a 32-bit program: clicking, the hotkey, the timer and stopping all worked there.
+**Windows:** Fully tested on a real Windows PC. The `.exe` was also tested in Wine on Linux, as a 64-bit and as a 32-bit program: clicking, the hotkey, the timer and stopping all worked there.
 
 **Linux:** The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and Arch Linux, in containers, under both X11 and Wayland. Clicking and the hotkey were tested in those containers on X11, and on a real PC running CachyOS with KDE Plasma 6 on Wayland. The `.tar.gz` was tested on Ubuntu 24.04, Debian 12, Fedora 45, Arch Linux and openSUSE Tumbleweed, in containers on X11.
 
 ## Install
 
-Download the files from the [latest release](https://github.com/juliandepaepe/AutoClicker-linux/releases/latest) into the same folder and open a terminal there.
+Download the files from the [latest release](https://github.com/juliandepaepe/AutoClicker/releases/latest) into the same folder and open a terminal there.
 
 The commands below work in **any terminal and shell**: bash, zsh, fish (the CachyOS default) and others. Type them exactly as shown. The word `bash` in front of a script only means that bash runs it, so you don't have to switch shells or use `chmod`. Bash is already installed on nearly every distribution.
 
@@ -139,7 +139,7 @@ sudo pacman -S --needed base-devel git
 bash install-arch.sh
 ```
 
-To remove it: `sudo pacman -R autoclicker-linux`
+To remove it: `sudo pacman -R autoclicker`
 
 ### Run the AppImage without installing
 
@@ -162,7 +162,7 @@ It should say `AutoClicker-x86_64.AppImage: OK`.
 
 ## Problems?
 
-Please report them at [github.com/juliandepaepe/AutoClicker-linux/issues](https://github.com/juliandepaepe/AutoClicker-linux/issues). Include:
+Please report them at [github.com/juliandepaepe/AutoClicker/issues](https://github.com/juliandepaepe/AutoClicker/issues). Include:
 
 - your distribution and desktop, and whether you use Wayland or X11 (`echo $XDG_SESSION_TYPE $XDG_CURRENT_DESKTOP`)
 - what you did and what happened
@@ -191,8 +191,8 @@ sudo apt install build-essential cmake ninja-build git qt6-base-dev libx11-dev l
 Then:
 
 ```sh
-git clone https://github.com/juliandepaepe/AutoClicker-linux.git
-cd AutoClicker-linux
+git clone https://github.com/juliandepaepe/AutoClicker.git
+cd AutoClicker
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/autoclicker

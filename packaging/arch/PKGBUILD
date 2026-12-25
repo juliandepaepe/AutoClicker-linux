@@ -1,12 +1,14 @@
 # Builds AutoClicker from the tagged source on Arch-based systems (Arch, CachyOS, EndeavourOS, Manjaro).
-pkgname=autoclicker-linux
+pkgname=autoclicker
 pkgver=1.1.0
 pkgrel=1
 pkgdesc="Simple mouse auto clicker for Wayland (desktop portals) and X11"
 arch=('x86_64')
-url="https://github.com/juliandepaepe/AutoClicker-linux"
+url="https://github.com/juliandepaepe/AutoClicker"
 license=('GPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxtst' 'qt6-base')
+conflicts=('autoclicker-linux')   # the package name up to v1.0.1
+replaces=('autoclicker-linux')
 makedepends=('cmake' 'git' 'ninja')
 optdepends=('xdg-desktop-portal: clicking and hotkey on Wayland (plus the portal of your desktop)')
 source=("$pkgname::git+$url.git#tag=v$pkgver")

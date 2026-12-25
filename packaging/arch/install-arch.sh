@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds and installs AutoClicker as a pacman package. Keep PKGBUILD next to this script.
-# Remove it later with: sudo pacman -R autoclicker-linux
+# Remove it later with: sudo pacman -R autoclicker
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 [ "$(id -u)" -ne 0 ] || { echo "Run this as your normal user, not with sudo. It asks for your password itself." >&2; exit 1; }

@@ -27,7 +27,7 @@ esac
 glibc=$(getconf GNU_LIBC_VERSION 2>/dev/null) || true; glibc=${glibc##* }
 [ -n "$glibc" ] || die "this system does not use glibc, which this build needs."
 [ "$(printf '%s\n' "$MIN_GLIBC" "$glibc" | sort -V | head -n1)" = "$MIN_GLIBC" ] ||
-  die "your system has glibc $glibc, but this build needs $MIN_GLIBC or newer. What to do: https://github.com/juliandepaepe/AutoClicker-linux#build-from-source"
+  die "your system has glibc $glibc, but this build needs $MIN_GLIBC or newer. What to do: https://github.com/juliandepaepe/AutoClicker#build-from-source"
 
 here=$(cd "$(dirname "$0")" && pwd)
 src=$here/AutoClicker-x86_64.AppImage
