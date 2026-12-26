@@ -1,13 +1,6 @@
-# Build output (recreated by packaging/build-appimage.sh)
-/build/
-/AppDir/
-/AutoClicker-linux-x86_64.AppImage
-/build-appimage.log
-/AutoClicker-linux-x86_64.tar.gz
-/windows/AutoClicker.exe
-
+# Build output
+/target/
+# Files for a GitHub release (made by packaging/build-release.sh)
+/dist/
 # Downloaded build tools (checksums in tools/sha256.txt)
 /tools/*.AppImage
-
-# Files for a GitHub release
-/dist/

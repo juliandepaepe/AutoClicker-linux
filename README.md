@@ -11,8 +11,10 @@
 
 AutoClicker is a custom auto clicker for Linux and Windows. It clicks the mouse for you at the speed you set. On Linux it works on both Wayland (through the desktop portals) and X11. Start and stop it with a button or a hotkey (F6 by default).
 
+**Version 2 has been ported to Rust.** The older versions used C++ with Qt on Linux and C# on Windows. The Rust version works the same, but it's much smaller on Linux and needs no Qt or .NET Framework.
+
 <p align="center">
-  <img src="img/screenshot.png" alt="AutoClicker on KDE Plasma, with the settings, the Start button and the active time" />
+  <img src="img/screenshot.png" alt="AutoClicker while clicking, with the settings, the Stop button and the active time" />
 </p>
 
 ## Main features
@@ -38,12 +40,13 @@ AutoClicker is a custom auto clicker for Linux and Windows. It clicks the mouse 
 - Works on Wayland and X11, and detects which one you use
 - On Wayland it clicks only with your permission, and remembers it if your desktop supports that
 - Runs without root and without access to your input devices
-- One AppImage with Qt included, for any x86_64 processor
-- Simple install script without sudo, and a package build for Arch-based systems
+- One small program (under 2 MB) that needs no libraries from your system: no Qt, no GTK, any glibc version
+- For Intel/AMD (x86_64) and ARM (aarch64) PCs
+- Follows the light or dark style of your desktop, and the size setting of large displays
 
 **Windows version**
 
-- One small `.exe` for 32-bit and 64-bit Windows, with nothing to install
+- One `.exe` of less than 1 MB, with nothing to install
 - The same settings, hotkeys, click counter and active time as on Linux
 
 **Easy to use**
@@ -55,26 +58,15 @@ AutoClicker is a custom auto clicker for Linux and Windows. It clicks the mouse 
 
 ## Requirements
 
-AutoClicker needs very little on both systems:
+| | What you need |
+|---|---|
+| **Linux** | A 64-bit Intel/AMD or ARM PC with a desktop on X11, or on Wayland with Xwayland |
+| **Windows** | Windows 10 or 11. Nothing to install |
+| **macOS** | No download yet: the code is there, but it was never run on a Mac. See [Build from source](#build-from-source) |
 
-| | What you need | Already included |
-|---|---|---|
-| **Linux** | A desktop with glibc 2.35 or newer. No root, no Qt to install | Qt and its plugins are in the download |
-| **Windows** | Windows 10 or 11. Nothing to install | Windows itself has the .NET Framework 4 it uses |
+**Linux:** the program contains everything it needs, so it doesn't matter which distribution or version you have. On Wayland, the window is shown through Xwayland, which nearly every desktop has. Clicking and the hotkey still use the Wayland way (the desktop portals).
 
-### Linux
-
-- **A 64-bit Intel/AMD PC** (x86_64)
-- **glibc 2.35 or newer** for the AppImage, for example Ubuntu 22.04, Linux Mint 21, Debian 12 or anything newer, and current Fedora, Arch and CachyOS. Check yours with `ldd --version | head -n1`.
-- **Wayland or X11.** The app detects which one you use. You don't need Wayland.
-
-The rest are standard libraries that nearly every Linux desktop already has (X11, Wayland, OpenGL, fontconfig). Docker is not needed to run the app.
-
-### Windows
-
-- **Windows 10 or 11**, 32-bit (x86) or 64-bit (x64)
-
-There is no installer and nothing extra to download. Windows doesn't use desktop portals and doesn't ask for permission: the app clicks and listens for the hotkey through the standard Windows functions (`SendInput` and `RegisterHotKey`).
+**Windows:** the app clicks and listens for the hotkey through the standard Windows functions (`SendInput` and `RegisterHotKey`). There is no permission question.
 
 ### Does it work on my Linux desktop?
 
@@ -89,9 +81,12 @@ On Wayland, apps may only click with your permission, so your desktop asks for i
 
 ### Tested on
 
-**Windows:** Fully tested on a real Windows PC. The `.exe` was also tested in Wine on Linux, as a 64-bit and as a 32-bit program: clicking, the hotkey, the timer and stopping all worked there.
+Version 2 is a complete rewrite, and **has not been tested on a real PC yet**. So far:
 
-**Linux:** The AppImage was started on Ubuntu 22.04, Ubuntu 24.04, Debian 12, Fedora 45 and Arch Linux, in containers, under both X11 and Wayland. Clicking and the hotkey were tested in those containers on X11, and on a real PC running CachyOS with KDE Plasma 6 on Wayland. The `.tar.gz` was tested on Ubuntu 24.04, Debian 12, Fedora 45, Arch Linux and openSUSE Tumbleweed, in containers on X11.
+- **Linux, X11:** on a virtual screen in containers (Debian 12 and Ubuntu 22.04): typing, lists, hotkey, clicks received by another window, stopping and closing. The ARM version was tested the same way, in an emulator.
+- **Linux, Wayland:** against a simulated desktop portal: permission given, refused and taken away, and the hotkey.
+- **Windows:** in Wine, 64-bit and 32-bit: hotkey, clicks received by another window, the time limit, stopping and closing.
+- **macOS:** only checked by the compiler.
 
 ## Install
 
@@ -104,21 +99,25 @@ The commands below work in **any terminal and shell**: bash, zsh, fish (the Cach
 1. Download `AutoClicker.exe` and put it in a folder of its own, for example in Documents. It keeps `settings.ini` and its log next to itself.
 2. Double-click it. That's all.
 
+Only for a 32-bit Windows: use `AutoClicker-32bit.exe` instead.
+
 The file isn't signed, so Windows may show a "Windows protected your PC" message the first time. Click **More info**, then **Run anyway**, if you trust the download.
 
 If clicks don't reach a program that runs as administrator, start AutoClicker as administrator too. To remove AutoClicker, delete the folder.
 
-### Any Linux x86_64 that meets the requirements
+Updating from version 1: replace the old `AutoClicker.exe` in the same folder. Your settings are kept.
+
+### Any Linux
 
 Choose the AppImage (one file) or the `.tar.gz` (a normal folder, which doesn't need FUSE). Both contain the same program.
 
-**AppImage:** needs `AutoClicker-linux-x86_64.AppImage` and `install.sh`. No sudo:
+**AppImage** (Intel/AMD only): needs `AutoClicker-linux-x86_64.AppImage` and `install.sh`. No sudo:
 
 ```sh
 bash install.sh
 ```
 
-**.tar.gz:** has its own `install.sh` inside:
+**.tar.gz:** has its own `install.sh` inside. On an ARM PC, use `aarch64` instead of `x86_64`:
 
 ```sh
 tar -xzf AutoClicker-linux-x86_64.tar.gz
@@ -126,7 +125,7 @@ cd AutoClicker-linux-x86_64
 bash install.sh
 ```
 
-Both add AutoClicker to your application menu. To remove it: `bash install.sh --uninstall`
+Both add AutoClicker to your application menu, and replace version 1 if you installed that with `install.sh`. Your settings are kept. To remove it: `bash install.sh --uninstall`
 
 To run the `.tar.gz` without installing, start `./AutoClicker` in the unpacked folder.
 
@@ -172,36 +171,24 @@ If the app doesn't open at all, start it from a terminal and include the message
 
 ## Build from source
 
-### Windows
+You need [Rust](https://rustup.rs) 1.82 or newer. The program uses very few libraries: three on Linux and one on Windows (see [Cargo.toml](Cargo.toml)). `cargo` downloads them.
 
-On Windows 10 or 11 you need no extra tools: the C# compiler is part of Windows. Download the source, open the `windows` folder and double-click `build.bat`. It creates `AutoClicker.exe` in the same folder.
-
-On Linux, `bash packaging/build-windows-exe.sh` builds the same program with Mono (needs Docker or Podman, for building only).
-
-### Linux
-
-Also the way to go if your glibc is older than 2.35 and your distribution has Qt 6. Don't replace glibc by hand: that can stop your system from starting.
-
-Install the build packages. Debian/Ubuntu (package names not tested there):
-
-```sh
-sudo apt install build-essential cmake ninja-build git qt6-base-dev libx11-dev libxtst-dev
-```
-
-Then:
+This repository uses SHA-256, so cloning it needs Git 2.29 or newer. You can also download the source as a zip from the [releases](https://github.com/juliandepaepe/AutoClicker/releases).
 
 ```sh
 git clone https://github.com/juliandepaepe/AutoClicker.git
 cd AutoClicker
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/autoclicker
+cargo build --release
 ```
 
-To build the AppImage and the `.tar.gz` yourself, run `bash packaging/build-appimage.sh` (needs Docker or Podman, for building only; see [BUILD.md](BUILD.md) for the two tools it uses).
+- **Linux:** the program is `target/release/autoclicker`.
+- **Windows:** the program is `target\release\autoclicker.exe`. Rust asks to install the Visual Studio C++ build tools if you don't have them. Run it from a *Developer Command Prompt*, otherwise the `.exe` gets no icon and an old-fashioned look.
+- **macOS** (never tested on a real Mac): `bash packaging/build-macos.sh` makes `AutoClicker.app`. macOS asks you to allow it in System Settings > Privacy & Security > Accessibility.
 
-This repository uses SHA-256, so cloning it needs Git 2.29 or newer.
+To build all Linux and Windows release files at once, run `bash packaging/build-release.sh` on Linux (needs Docker or Podman, for building only; see [BUILD.md](BUILD.md)).
 
 ## Licence
 
 [GNU General Public License v3.0](LICENSE)
+
+The libraries and the font inside the program have their own licences: see [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
